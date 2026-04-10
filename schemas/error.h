@@ -1,0 +1,54 @@
+#pragma once
+#include <string>
+#include <stdexcept>
+#include <nlohmann/json.hpp>
+#include <magic_enum/magic_enum.hpp>
+
+using json = nlohmann::json;
+
+enum class ErrorCode {
+    INTERNAL_ERROR = -32000,
+    NOT_ALLOWED = -32003,
+    INVALID_STATE = -32002,
+    BAD_REQUEST = -32001
+};
+
+struct ApiError {
+    std::string name;
+    std::string message;
+    ErrorCode code;
+};
+
+class ApiException : public std::runtime_error {
+public:
+    ApiError error;
+    
+    explicit ApiException(const ApiError& err) 
+        : std::runtime_error(err.message), error(err) {}
+};
+
+void from_json(const json& j, ApiError& e) {
+    if (j.contains("data") && j["data"].contains("name")) {
+        j["data"].at("name").get_to(e.name);
+    }
+    
+    j.at("message").get_to(e.message);
+    
+    int code_val = j.at("code").get<int>();
+    if (auto code_opt = magic_enum::enum_cast<ErrorCode>(code_val)) {
+        e.code = code_opt.value();
+    } else {
+        throw std::runtime_error("Unknown API Error Code: " + std::to_string(code_val));
+    }
+}
+
+void to_json(json& j, const ApiError& e) {
+    j = json{
+        {"data", {
+            {"name", e.name}
+        }},
+        {"message", e.message},
+        {"code", static_cast<int>(e.code)}
+    };
+}
+
