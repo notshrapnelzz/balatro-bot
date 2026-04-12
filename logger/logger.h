@@ -2,9 +2,15 @@
 #include <iostream>
 #include <string>
 
-#define logMsg(msg) Logger::_logMsg(__PRETTY_FUNCTION__, msg)
-#define logErr(msg) Logger::_logErr(__PRETTY_FUNCTION__, msg)
-#define logWarn(msg) Logger::_logWarn(__PRETTY_FUNCTION__, msg)
+#if defined(_MSC_VER)
+#define FUNC_NAME __FUNCSIG__
+#else
+#define FUNC_NAME __PRETTY_FUNCTION__
+#endif
+
+#define logMsg(msg) Logger::_logMsg(FUNC_NAME, msg)
+#define logErr(msg) Logger::_logErr(FUNC_NAME, msg)
+#define logWarn(msg) Logger::_logWarn(FUNC_NAME, msg)
 
 class Logger {
 public:
