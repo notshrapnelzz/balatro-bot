@@ -80,15 +80,11 @@ struct BalatroAPI {
         if(response.contains("result")) {
             json jc = response["result"].get<json>();
             if(jc.contains("status") && jc["status"].get<std::string>() == "ok") {
-                logMsg("Sab Changa si");
-            }
-            else {
-                logMsg("Sab Changa si nahi :(");
+                logMsg("Health Check Successful!");
+                return;
             }
         }
-        else {
-            logMsg("Sab Changa si nahi :(");
-        }
+        logMsg("Health Check Unsuccessful! :(");
     }
 
     json startNewRun(json params_json) {
@@ -98,11 +94,153 @@ struct BalatroAPI {
         json response = session.request(method, params);
         if(response.contains("result")) {
             json gameState = response["result"].get<json>();
+            logMsg("Run Started Successfully!");
             return gameState;
         }
         else {
+            logMsg("Run Not Started :(");
             logMsg(response["error"]["message"].get<std::string>());
-            logMsg("Run Maa Chudara Jii Yaha");
+            json empty = {};
+            return empty;
+        }
+    }
+
+
+
+    json selectBlind() {
+        auto method = to_string<BalatrobotMethod>(bm_select);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Blind Selected Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Blind Not Selected :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json playHand(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_play);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Hand Played Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Hand Not Played :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json discardHand(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_discard);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Hand Discarded Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Hand Not Discarded :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json rearrangeCards(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_rearrange);
+        logMsg(method);
+        logMsg(static_cast<std::string>(params_json.begin().key()) + " is being rearranged.");
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Rearranged " + static_cast<std::string>(params_json.begin().key()) +  " Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Not Rearranged :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json useCard(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_use);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Used Consumable Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Consumable Not used :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json addCard(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_add);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Card added Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Card not added :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    void takeScreenshot(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_screenshot);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("success")) {
+            logMsg("Screenshot taken Successfully!");
+        }
+        else {
+            logMsg("Screenshot not taken :(");
+            logMsg(response["error"]["message"].get<std::string>());
+        }
+    }
+
+    json setValues(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_set);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Values set Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Values not set :(");
+            logMsg(response["error"]["message"].get<std::string>());
             json empty = {};
             return empty;
         }
