@@ -87,6 +87,19 @@ struct BalatroAPI {
         logMsg("Health Check Unsuccessful! :(");
     }
 
+    json goToMenu() {
+        auto method = to_string<BalatrobotMethod>(bm_menu);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Menu reached Successfully!");
+            return gameState;
+        }
+        logMsg("Menu not reached :(");
+        json empty = {};
+        return empty;
+    }
+
     json startNewRun(json params_json) {
         auto method = to_string<BalatrobotMethod>(bm_start);
         logMsg(method);

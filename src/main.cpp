@@ -32,6 +32,7 @@ int main() {
     BalatroAPI balatroApiClient;
     balatroApiClient.getHealth();
     GameState currentGameState;
+    from_json(balatroApiClient.goToMenu(), currentGameState);
     json start_new_run_params_json = {
         {"deck", "RED"},
         {"stake", "WHITE"},
