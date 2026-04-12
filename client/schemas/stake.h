@@ -1,5 +1,5 @@
 #pragma once
-#include "common.h"
+#include "client/schemas/common.h"
 
 enum Stake {
     STK_WHITE,

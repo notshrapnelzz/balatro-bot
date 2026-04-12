@@ -2,7 +2,7 @@
 
 #include <string>
 #include <stdexcept>
-#include "common.h"
+#include "client/schemas/common.h"
 #include <nlohmann/json.hpp>
 #include <magic_enum/magic_enum.hpp>
 

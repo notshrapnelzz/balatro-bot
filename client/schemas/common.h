@@ -2,6 +2,7 @@
 #include <map>
 #include <string>
 #include <typeindex>
+#include <magic_enum/magic_enum.hpp>
 
 std::map<std::type_index, std::string> enums_prefix;
 

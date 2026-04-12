@@ -3,8 +3,8 @@
 #include <optional>
 #include <nlohmann/json.hpp>
 #include <magic_enum/magic_enum.hpp>
-#include "card.h"
-#include "common.h"
+#include "client/schemas/card.h"
+#include "client/schemas/common.h"
 
 using json = nlohmann::json;
 

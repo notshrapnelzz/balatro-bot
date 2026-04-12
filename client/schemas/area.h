@@ -1,11 +1,11 @@
 #pragma once
-#include "common.h"
+#include "client/schemas/common.h"
+#include "client/schemas/card.h"
 #include <vector>
 #include <optional>
 #include <nlohmann/json.hpp>
 #include <magic_enum/magic_enum.hpp>
-#include "../logger/logger.h"
-#include "card.h"
+#include "logger/logger.h"
 
 using json = nlohmann::json;
 struct Area

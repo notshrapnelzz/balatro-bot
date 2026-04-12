@@ -15,7 +15,11 @@ find_package(nlohmann_json CONFIG REQUIRED)
 find_package(magic_enum CONFIG REQUIRED)
 
 # Executable
-add_executable(main src/main.cpp)
+add_executable(main main.cpp)
+
+target_include_directories(main PRIVATE 
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+)
 
 # Link libraries
 target_link_libraries(main PRIVATE

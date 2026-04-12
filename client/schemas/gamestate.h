@@ -4,7 +4,7 @@
 #include <optional>
 #include <nlohmann/json.hpp>
 #include <magic_enum/magic_enum.hpp>
-#include "../logger/logger.h"
+#include "logger/logger.h"
 #include "common.h"
 #include "area.h"
 #include "card.h"

@@ -4,9 +4,9 @@
 #include <string>
 #include <optional>
 // #include <curl/curl.h>
-#include "../../enums/methods.h"
-#include "../../logger/logger.h"
-#include "../../schemas/error.h"
+#include "methods.h"
+#include "logger/logger.h"
+#include "error.h"
 
 using json = nlohmann::json;
 const std::string URL = "http://127.0.0.1:12346";

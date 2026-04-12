@@ -1,9 +1,6 @@
-#include "api/balatroapi.h"
-#include "../schemas/gamestate.h"
-#include <string>
-#include <map>
-#include <typeindex>
-#include "../logger/logger.h"
+#include "client/api/balatroapi.h"
+#include "client/schemas/gamestate.h"
+#include "logger/logger.h"
 
 void init_enums_prefix() {
     enums_prefix[std::type_index(typeid(BlindType))] = "BT_";

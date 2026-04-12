@@ -1,9 +1,9 @@
 #pragma once
-#include "common.h"
+#include "client/schemas/common.h"
+#include "client/schemas/keys.h"
 #include <string>
 #include <nlohmann/json.hpp>
 #include <magic_enum/magic_enum.hpp>
-#include "keys.h"
 
 using json = nlohmann::json;
 
