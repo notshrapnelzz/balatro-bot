@@ -1,16 +1,17 @@
 #pragma once
 #include <string>
 #include <stdexcept>
-#include <nlohmann/json.hpp>
-#include <magic_enum/magic_enum.hpp>
+#include "common.h"
+#include "../include/nlohmann/json.hpp"
+#include "../include/magic_enum/magic_enum.hpp"
 
 using json = nlohmann::json;
 
 enum class ErrorCode {
-    INTERNAL_ERROR = -32000,
-    NOT_ALLOWED = -32003,
-    INVALID_STATE = -32002,
-    BAD_REQUEST = -32001
+    ER_INTERNAL_ERROR = -32000,
+    ER_NOT_ALLOWED = -32003,
+    ER_INVALID_STATE = -32002,
+    ER_BAD_REQUEST = -32001
 };
 
 struct ApiError {
@@ -36,8 +37,9 @@ void from_json(const json& j, ApiError& e) {
     
     int code_val = j.at("code").get<int>();
     if (auto code_opt = magic_enum::enum_cast<ErrorCode>(code_val)) {
-        e.code = code_opt.value();
-    } else {
+        e.code = to_enum<ErrorCode>(j.at("data").at("name"));
+    } 
+    else {
         throw std::runtime_error("Unknown API Error Code: " + std::to_string(code_val));
     }
 }
