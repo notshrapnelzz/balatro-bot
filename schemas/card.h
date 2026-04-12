@@ -1,68 +1,68 @@
 #pragma once
+#include "common.h"
 #include <string>
-#include <nlohmann/json.hpp>
-#include <magic_enum/magic_enum.hpp>
+#include "../include/nlohmann/json.hpp"
+#include "../include/magic_enum/magic_enum.hpp"
 #include "keys.h"
 
 using json = nlohmann::json;
 
-// Remember Rank is not same as exact specified in API
 enum Rank {
-    TWO,
-    THREE,
-    FOUR,
-    FIVE,
-    SIX,
-    SEVEN,
-    EIGHT,
-    NINE,
-    TEN,
-    JACK,
-    QUEEN,
-    KING,
-    ACE
+    RK_2,
+    RK_3,
+    RK_4,
+    RK_5,
+    RK_6,
+    RK_7,
+    RK_8,
+    RK_9,
+    RK_T,
+    RK_J,
+    RK_Q,
+    RK_K,
+    RK_A
 };
 
 enum Suit {
-    H,
-    D,
-    C,
-    S
+    SU_H,
+    SU_D,
+    SU_C,
+    SU_S
 };
 
 enum Edition {
-    FOIL,
-    HOLO,
-    POLYCHROME,
-    NEGATIVE
+    ED_FOIL,
+    ED_HOLO,
+    ED_POLYCHROME,
+    ED_NEGATIVE
 };
 
 enum Enhancement {
-    BONUS,
-    MULT,
-    WILD,
-    GLASS,
-    STEEL,
-    GOLD,
-    LUCKY
+    EN_BONUS,
+    EN_MULT,
+    EN_WILD,
+    EN_GLASS,
+    EN_STEEL,
+    EN_GOLD,
+    EN_LUCKY
 };
 
 enum CardSet {
-    DEFAULT,
-    ENHANCED,
-    JOKER,
-    TAROT,
-    PLANET,
-    SPECTRAL,
-    VOUCHER,
-    BOOSTER
+    CS_DEFAULT,
+    CS_ENHANCED,
+    CS_JOKER,
+    CS_TAROT,
+    CS_PLANET,
+    CS_SPECTRAL,
+    CS_VOUCHER,
+    CS_BOOSTER
 };
 
 enum Seal {
-    RED,
-    BLUE,
-    GOLD,
-    PURPLE
+    SL_RED,
+    SL_BLUE,
+    SL_GOLD,
+    SL_PURPLE
 };
 
 struct CardValue {
@@ -96,7 +96,7 @@ struct CardDisplay {
 };
 
 struct Card {
-    std::string id;
+    int id;
     std::string key;
     CardSet set;
     std::string label;
@@ -110,50 +110,14 @@ void from_json(const json& j, CardValue& cv) {
     try {
         cv.effect = j.at("effect").get<std::string>();
         if(j.contains("rank") && !j["rank"].is_null()) {
-            auto cardRankStr = j.at("rank").get<std::string>();
-            if((int)cardRankStr[0] - '0' >= 2 && cardRankStr[0] - '0' <= 10) {
-                switch(cardRankStr[0] - '0') {
-                    case 2:
-                        cv.rank = Rank::TWO;
-                        break;
-                    case 3:
-                        cv.rank = Rank::THREE;
-                        break;
-                    case 4:
-                        cv.rank = Rank::FOUR;
-                        break;
-                    case 5:
-                        cv.rank = Rank::FIVE;
-                        break;
-                    case 6:
-                        cv.rank = Rank::SIX;
-                        break;
-                    case 7:
-                        cv.rank = Rank::SEVEN;
-                        break;
-                    case 8:
-                        cv.rank = Rank::EIGHT;
-                        break;
-                    case 9:
-                        cv.rank = Rank::NINE;
-                        break;
-                    case 10:
-                        cv.rank = Rank::TEN;
-                        break;
-                }
-            }
-            else {
-                auto cardValueRankEnum = magic_enum::enum_cast<Rank>(cardRankStr);
-                cv.rank = cardValueRankEnum.value();
-            }
+            cv.rank = to_enum<Rank>(j["rank"].get<std::string>());
         }
         else {
             cv.rank = std::nullopt;
         }
 
         if(j.contains("suit") && !j["suit"].is_null()) {
-            auto cardSuitRankEnum = magic_enum::enum_cast<Suit>(j.at("suit").get<std::string>());
-            cv.suit = cardSuitRankEnum.value();
+            cv.suit = to_enum<Suit>(j["suit"].get<std::string>());
         }
         else {
             cv.suit = std::nullopt;
@@ -169,6 +133,15 @@ void from_json(const json& j, CardValue& cv) {
 
 void from_json(const json& j, CardModifier& cm) {
     try {
+        if(j.is_array()) {
+            cm.eternal = std::nullopt;
+            cm.rental = std::nullopt;
+            cm.perishable = std::nullopt;
+            cm.seal = std::nullopt;
+            cm.edition = std::nullopt;
+            cm.enhancement = std::nullopt;
+            return;
+        }
         if(j.contains("eternal") && !j["eternal"].is_null())
             cm.eternal = j.at("eternal").get<bool>();
         else
@@ -181,22 +154,16 @@ void from_json(const json& j, CardModifier& cm) {
             cm.perishable = j.at("perishable").get<int>();
         else
             cm.perishable = std::nullopt;
-        if(j.contains("seal") && !j["seal"].is_null()) {
-            auto cardSealEnum = magic_enum::enum_cast<Seal>(j.at("seal").get<std::string>());
-            cm.seal = cardSealEnum.value();
-        }
+        if(j.contains("seal") && !j["seal"].is_null()) 
+            cm.seal = to_enum<Seal>(j["seal"].get<std::string>());
         else
             cm.seal = std::nullopt;
-        if(j.contains("edition") && !j["edition"].is_null()) {
-            auto cardEditionEnum = magic_enum::enum_cast<Edition>(j.at("edition").get<std::string>());
-            cm.edition = cardEditionEnum.value();
-        }
+        if(j.contains("edition") && !j["edition"].is_null()) 
+            cm.edition = to_enum<Edition>(j["edition"].get<std::string>());
         else
             cm.edition = std::nullopt;
-        if(j.contains("enhancement") && !j["enhancement"].is_null()) {
-            auto cardEnhancementEnum = magic_enum::enum_cast<Enhancement>(j.at("enhancement").get<std::string>());
-            cm.enhancement = cardEnhancementEnum.value();
-        }
+        if(j.contains("enhancement") && !j["enhancement"].is_null()) 
+            cm.enhancement = to_enum<Enhancement>(j["enhancement"].get<std::string>());
         else
             cm.enhancement = std::nullopt;
     }
@@ -210,6 +177,12 @@ void from_json(const json& j, CardModifier& cm) {
 
 void from_json(const json& j, CardState& cs) {
     try {
+        if(j.is_array()) {
+            cs.debuff = std::nullopt;
+            cs.hidden = std::nullopt;
+            cs.highlight = std::nullopt;
+            return;
+        }
         if(j.contains("debuff") && !j["debuff"].is_null()) 
             cs.debuff = j.at("debuff").get<bool>();
         else 
@@ -247,10 +220,9 @@ void from_json(const json& j, CardCost& cc) {
 
 void from_json(const json& j, Card& c) {
     try {
-        c.id = j.at("id").get<std::string>();
+        c.id = j.at("id").get<int>();
         c.key = j.at("key").get<std::string>();
-        auto cardSetEnum = magic_enum::enum_cast<CardSet>(j.at("set").get<std::string>());
-        c.set = cardSetEnum.value();
+        c.set = to_enum<CardSet>(j.at("set").get<std::string>());
         c.label = j.at("label").get<std::string>();
         auto cardValueJson = j.at("value").get<json>();
         from_json(cardValueJson, c.value);
@@ -280,14 +252,14 @@ void to_json(json& j, const CardValue& cv) {
     j = json {
         {"effect", cv.effect} 
     };
-    if(cv.rank.has_value()) j["rank"] = magic_enum::enum_name(cv.rank.value());
-    if(cv.suit.has_value()) j["suit"] = magic_enum::enum_name(cv.suit.value());
+    if(cv.rank.has_value()) j["rank"] = to_string<Rank>(cv.rank.value());
+    if(cv.suit.has_value()) j["suit"] = to_string<Suit>(cv.suit.value());
 }
 
 void to_json(json& j, const CardModifier& cm) {
-    if(cm.seal.has_value()) j["seal"] = magic_enum::enum_name(cm.seal.value());
-    if(cm.edition.has_value()) j["edition"] = magic_enum::enum_name(cm.edition.value());
-    if(cm.enhancement.has_value()) j["enhancement"] = magic_enum::enum_name(cm.enhancement.value());
+    if(cm.seal.has_value()) j["seal"] = to_string<Seal>(cm.seal.value());
+    if(cm.edition.has_value()) j["edition"] = to_string<Edition>(cm.edition.value());
+    if(cm.enhancement.has_value()) j["enhancement"] = to_string<Enhancement>(cm.enhancement.value());
     if(cm.eternal.has_value()) j["eternal"] = cm.eternal.value();
     if(cm.perishable.has_value()) j["perishable"] = cm.perishable.value();
     if(cm.rental.has_value()) j["rental"] = cm.rental.value();
@@ -315,7 +287,7 @@ void to_json(json& j, const Card& c) {
     j = json{
         {"id", c.id},
         {"key", c.key},
-        {"set", magic_enum::enum_name(c.set)},
+        {"set", to_string(c.set)},
         {"label", c.label},
         {"value", j_value},
         {"modifier", j_modifier},

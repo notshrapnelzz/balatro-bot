@@ -2,8 +2,10 @@
 #include <string>
 #include <map>
 #include <optional>
-#include <nlohmann/json.hpp>
-#include <magic_enum/magic_enum.hpp>
+#include "../include/nlohmann/json.hpp"
+#include "../include/magic_enum/magic_enum.hpp"
+#include "../logger/logger.h"
+#include "common.h"
 #include "area.h"
 #include "card.h"
 #include "blind.h"
@@ -41,18 +43,17 @@ struct GameState {
 
 void from_json(const json& j, GameState& gs) {
     try {
-        auto gsStateEnum = magic_enum::enum_cast<State>(j.at("state").get<std::string>());
-        gs.state = gsStateEnum.value();
+        gs.state = to_enum<State>(j.at("state").get<std::string>());
         gs.round_num = j.at("round_num").get<int>();
         gs.ante_num = j.at("ante_num").get<int>();
         gs.money = j.at("money").get<int>();
 
         if(j.contains("deck") && !j["deck"].is_null()) 
-            gs.deck = magic_enum::enum_cast<Deck>(j.at("deck").get<std::string>()).value();
+            gs.deck = to_enum<Deck>(j.at("deck").get<std::string>());
         else
             gs.deck = std::nullopt;
         if(j.contains("stake") && !j["stake"].is_null()) 
-            gs.stake = magic_enum::enum_cast<Stake>(j.at("stake").get<std::string>()).value();
+            gs.stake = to_enum<Stake>(j.at("stake").get<std::string>());
         else
             gs.stake = std::nullopt;
         if(j.contains("seed") && !j["seed"].is_null()) 
@@ -63,12 +64,26 @@ void from_json(const json& j, GameState& gs) {
             gs.won = j.at("won").get<bool>();
         else
             gs.won = std::nullopt;
-        if(j.contains("used_vouchers") && !j["used_vouchers"].is_null()) 
-            gs.used_vouchers = j.at("used_vouchers").get<std::map<std::string, std::string>>();
+        if(j.contains("used_vouchers") && !j["used_vouchers"].is_null()) {
+            json j_used_vouchers = j["used_vouchers"];
+            if(j_used_vouchers.is_array()) {
+                gs.used_vouchers = std::map<std::string, std::string>();
+            }
+            else {
+                gs.used_vouchers = j.at("used_vouchers").get<std::map<std::string, std::string>>();
+            }
+        }
         else
             gs.used_vouchers = std::nullopt;
-        if(j.contains("hands") && !j["hands"].is_null()) 
-            gs.hands = j.at("hands").get<std::map<std::string, Hand>>();
+        if(j.contains("hands") && !j["hands"].is_null()) {
+            json j_hands = j["hands"];
+            if(j_hands.is_array()) {
+                gs.hands = std::map<std::string, Hand>();
+            }
+            else {
+                gs.hands = j.at("hands").get<std::map<std::string, Hand>>();
+            }
+        }
         else
             gs.hands = std::nullopt;
         if(j.contains("round") && !j["round"].is_null()) 
@@ -119,13 +134,13 @@ void from_json(const json& j, GameState& gs) {
 
 void to_json(json& j, const GameState& gs) {
     j = json {
-        {"state", magic_enum::enum_name(gs.state)},
+        {"state", to_string<State>(gs.state)},
         {"round_num", gs.round_num},
         {"ante_num", gs.ante_num},
         {"money", gs.money}
     };
-    if(gs.deck.has_value()) j["deck"] = magic_enum::enum_name(gs.deck.value());
-    if(gs.stake.has_value()) j["stake"] = magic_enum::enum_name(gs.stake.value());
+    if(gs.deck.has_value()) j["deck"] = to_string(gs.deck.value());
+    if(gs.stake.has_value()) j["stake"] = to_string(gs.stake.value());
     if(gs.seed.has_value()) j["seed"] = gs.seed.value();
     if(gs.won.has_value()) j["won"] = gs.won.value();
     if(gs.used_vouchers.has_value()) j["used_vouchers"] = gs.used_vouchers.value();

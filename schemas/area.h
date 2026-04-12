@@ -1,8 +1,10 @@
 #pragma once
+#include "common.h"
 #include <vector>
 #include <optional>
-#include <nlohmann/json.hpp>
-#include <magic_enum/magic_enum.hpp>
+#include "../include/nlohmann/json.hpp"
+#include "../include/magic_enum/magic_enum.hpp"
+#include "../logger/logger.h"
 #include "card.h"
 
 using json = nlohmann::json;
@@ -18,7 +20,6 @@ void from_json(const json& j, Area& a) {
         a.count = j.at("count").get<int>();
         a.limit = j.at("limit").get<int>();
         a.cards = j.at("cards").get<std::vector<Card>>();
-        
         if(j.contains("highlighted_limit") && !j["highlighted_limit"].is_null()) {
             a.highlighted_limit = j.at("highlighted_limit").get<int>();
         }

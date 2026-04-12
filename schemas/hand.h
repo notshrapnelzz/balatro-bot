@@ -1,9 +1,10 @@
 #pragma once
 #include <vector>
 #include <optional>
-#include <nlohmann/json.hpp>
-#include <magic_enum/magic_enum.hpp>
+#include "../include/nlohmann/json.hpp"
+#include "../include/magic_enum/magic_enum.hpp"
 #include "card.h"
+#include "common.h"
 
 using json = nlohmann::json;
 

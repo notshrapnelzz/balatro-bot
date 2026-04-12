@@ -2,23 +2,24 @@
 #include <optional>
 #include <string>
 #include <stdexcept>
-#include <nlohmann/json.hpp>
-#include <magic_enum/magic_enum.hpp>
+#include "../include/nlohmann/json.hpp"
+#include "../include/magic_enum/magic_enum.hpp"
+#include "common.h"
 
 using json = nlohmann::json;
 
 enum BlindType {
-    SMALL,
-    BIG,
-    BOSS
+    BT_SMALL,
+    BT_BIG,
+    BT_BOSS
 };
 
 enum BlindStatus {
-    SELECT,
-    CURRENT,
-    UPCOMING,
-    DEFEATED,
-    SKIPPED,
+    BS_SELECT,
+    BS_CURRENT,
+    BS_UPCOMING,
+    BS_DEFEATED,
+    BS_SKIPPED,
 };
 
 struct BlindInfo {
@@ -39,10 +40,8 @@ struct Blinds {
 
 void from_json(const json& j, BlindInfo& b) {
     try {
-        auto typeEnumVal = magic_enum::enum_cast<BlindType>(j.at("type").get<std::string>());
-        b.type = typeEnumVal.value();
-        auto statusEnumVal = magic_enum::enum_cast<BlindStatus>(j.at("status").get<std::string>());
-        b.status = statusEnumVal.value();
+        b.type = to_enum<BlindType>(j.at("type").get<std::string>());
+        b.status = to_enum<BlindStatus>(j.at("status").get<std::string>());
         b.name = j.at("name").get<std::string>();
         b.effect = j.at("effect").get<std::string>();
         b.score = j.at("score").get<double>();
@@ -84,8 +83,8 @@ void from_json(const json& j, Blinds& b) {
 
 void to_json(json& j, const BlindInfo& b) {
     j = json{
-        {"type", magic_enum::enum_name(b.type)},
-        {"status", magic_enum::enum_name(b.status)},
+        {"type", to_string<BlindType>(b.type)},
+        {"status", to_string<BlindStatus>(b.status)},
         {"name", b.name},
         {"effect", b.effect},
         {"score", b.score}

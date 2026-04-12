@@ -1,6 +1,7 @@
 #pragma once
-#include <nlohmann/json.hpp>
-#include <magic_enum/magic_enum.hpp>
+#include "../include/nlohmann/json.hpp"
+#include "../include/magic_enum/magic_enum.hpp"
+#include "common.h"
 #include <string>
 
 using json = nlohmann::json;
