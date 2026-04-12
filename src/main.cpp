@@ -32,10 +32,17 @@ int main() {
     balatroApiClient.getHealth();
 
     GameState currentGameState;
-    json params_json = {
+    json start_new_run_params_json = {
         {"deck", "RED"},
         {"stake", "WHITE"},
-        {"seed", "LAUDA1"}
+        {"seed", "SMHSMH"}
     };
-    from_json(balatroApiClient.startNewRun(params_json), currentGameState);
+    from_json(balatroApiClient.startNewRun(start_new_run_params_json), currentGameState);
+
+    balatroApiClient.selectBlind();
+
+    json play_hand_run_params_json = {
+        {"cards", json::array({0})}
+    };
+    from_json(balatroApiClient.playHand(play_hand_run_params_json), currentGameState);
 }
