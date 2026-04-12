@@ -87,19 +87,6 @@ struct BalatroAPI {
         logMsg("Health Check Unsuccessful! :(");
     }
 
-    json goToMenu() {
-        auto method = to_string<BalatrobotMethod>(bm_menu);
-        json response = session.request(method);
-        if(response.contains("result")) {
-            json gameState = response["result"].get<json>();
-            logMsg("Menu reached Successfully!");
-            return gameState;
-        }
-        logMsg("Menu not reached :(");
-        json empty = {};
-        return empty;
-    }
-
     json startNewRun(json params_json) {
         auto method = to_string<BalatrobotMethod>(bm_start);
         logMsg(method);
@@ -117,6 +104,20 @@ struct BalatroAPI {
             return empty;
         }
     }
+
+    json goToMenu() {
+        auto method = to_string<BalatrobotMethod>(bm_menu);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Menu reached Successfully!");
+            return gameState;
+        }
+        logMsg("Menu not reached :(");
+        json empty = {};
+        return empty;
+    }
+
 
 
 
@@ -253,6 +254,181 @@ struct BalatroAPI {
         }
         else {
             logMsg("Values not set :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json getGameState() {
+        auto method = to_string<BalatrobotMethod>(bm_gamestate);
+        logMsg(method);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Game state retrieved Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Game state not retrieved :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json saveGame(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_save);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json result = response["result"].get<json>();
+            logMsg("Game saved Successfully!");
+            return result;
+        }
+        else {
+            logMsg("Game not saved :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json loadGame(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_load);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json result = response["result"].get<json>();
+            logMsg("Game loaded Successfully!");
+            return result;
+        }
+        else {
+            logMsg("Game not loaded :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json skipBlind() {
+        auto method = to_string<BalatrobotMethod>(bm_skip);
+        logMsg(method);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Blind skipped Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Blind not skipped :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json buyCard(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_buy);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Card bought Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Card not bought :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json selectFromPack(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_pack);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Pack selection handled Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Pack selection failed :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json sellCard(json params_json) {
+        auto method = to_string<BalatrobotMethod>(bm_sell);
+        logMsg(method);
+        auto params = make_optional(params_json);
+        json response = session.request(method, params);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Card sold Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Card not sold :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json rerollShop() {
+        auto method = to_string<BalatrobotMethod>(bm_reroll);
+        logMsg(method);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Shop rerolled Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Shop not rerolled :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json cashOut() {
+        auto method = to_string<BalatrobotMethod>(bm_cash_out);
+        logMsg(method);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Cashed out Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Cash out failed :(");
+            logMsg(response["error"]["message"].get<std::string>());
+            json empty = {};
+            return empty;
+        }
+    }
+
+    json nextRound() {
+        auto method = to_string<BalatrobotMethod>(bm_next_round);
+        logMsg(method);
+        json response = session.request(method);
+        if(response.contains("result")) {
+            json gameState = response["result"].get<json>();
+            logMsg("Next round reached Successfully!");
+            return gameState;
+        }
+        else {
+            logMsg("Next round not reached :(");
             logMsg(response["error"]["message"].get<std::string>());
             json empty = {};
             return empty;
