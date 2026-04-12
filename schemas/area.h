@@ -2,41 +2,48 @@
 #include "common.h"
 #include <vector>
 #include <optional>
-#include "../include/nlohmann/json.hpp"
-#include "../include/magic_enum/magic_enum.hpp"
+#include <nlohmann/json.hpp>
+#include <magic_enum/magic_enum.hpp>
 #include "../logger/logger.h"
 #include "card.h"
 
 using json = nlohmann::json;
-struct Area {
+struct Area
+{
     int count;
     int limit;
     std::optional<int> highlighted_limit;
     std::vector<Card> cards;
 };
 
-void from_json(const json& j, Area& a) {
-    try {
+void from_json(const json &j, Area &a)
+{
+    try
+    {
         a.count = j.at("count").get<int>();
         a.limit = j.at("limit").get<int>();
         a.cards = j.at("cards").get<std::vector<Card>>();
-        if(j.contains("highlighted_limit") && !j["highlighted_limit"].is_null()) {
+        if (j.contains("highlighted_limit") && !j["highlighted_limit"].is_null())
+        {
             a.highlighted_limit = j.at("highlighted_limit").get<int>();
         }
-        else {
+        else
+        {
             a.highlighted_limit = std::nullopt;
         }
     }
-    catch (const std::exception& e) {
+    catch (const std::exception &e)
+    {
         throw std::runtime_error(e.what());
     }
 }
 
-void to_json(json& j, const Area& a) {
-    j = json {
+void to_json(json &j, const Area &a)
+{
+    j = json{
         {"count", a.count},
         {"limit", a.limit},
-        {"cards", a.cards}
-    };
-    if(a.highlighted_limit.has_value()) j["highlighted_limit"] = a.highlighted_limit.value();
+        {"cards", a.cards}};
+    if (a.highlighted_limit.has_value())
+        j["highlighted_limit"] = a.highlighted_limit.value();
 }

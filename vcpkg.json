@@ -1,0 +1,9 @@
+{
+    "name": "balatro-bot",
+    "version-string": "0.1",
+    "dependencies": [
+        "curl",
+        "nlohmann-json",
+        "magic-enum"
+    ]
+}

@@ -3,6 +3,7 @@
 #include <string>
 #include <map>
 #include <typeindex>
+#include "../logger/logger.h"
 
 void init_enums_prefix() {
     enums_prefix[std::type_index(typeid(BlindType))] = "BT_";
@@ -30,7 +31,6 @@ int main() {
     init_enums_prefix();
     BalatroAPI balatroApiClient;
     balatroApiClient.getHealth();
-
     GameState currentGameState;
     json params_json = {
         {"deck", "RED"},

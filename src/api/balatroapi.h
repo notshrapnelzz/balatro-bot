@@ -1,9 +1,9 @@
 #pragma once
-#include "../../include/nlohmann/json.hpp"
-#include "../../include/magic_enum/magic_enum.hpp"
+#include <nlohmann/json.hpp>
+#include <magic_enum/magic_enum.hpp>
 #include <string>
 #include <optional>
-#include <curl/curl.h>
+// #include <curl/curl.h>
 #include "../../enums/methods.h"
 #include "../../logger/logger.h"
 #include "../../schemas/error.h"
